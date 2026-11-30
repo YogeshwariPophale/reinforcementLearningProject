@@ -1,8 +1,8 @@
 # Comparing Exploration Strategies for Deep Q-Learning in Maze Navigation
 
-This repository compares DQN, DQN + Hindsight Experience Replay (HER), and DQN + Random Network Distillation (RND) in a sparse-reward, goal-conditioned grid maze.
+This repository compares DQN, DQN + HER, and DQN + RND in a sparse-reward goal-conditioned maze.
 
-## Quick start
+## Setup
 
 ```bash
 python -m venv .venv
@@ -11,12 +11,11 @@ python -m maze_rl train --agent dqn --seeds 0 1 2
 python -m maze_rl train --agent her --seeds 0 1 2
 python -m maze_rl train --agent rnd --seeds 0 1 2
 python -m maze_rl analyze --results-dir results
+python -m maze_rl planner --layouts 5 --episodes-per-layout 20
 ```
 
-The task reward is **-1 per non-goal step and +10 at the goal**. DQN, HER, and RND share the same maze, network backbone, and training budget. HER adds future achieved-goal relabeling. RND adds normalized novelty prediction error during training.
+Reward is -1 per non-goal step and +10 at the goal. HER defaults to k=4 and RND bonus scale to 0.1. The CLI supports parameter ranges; see --help.
 
-Options: `--success-threshold` 0–1 (default 0.8), `--her-k` 0–16 (default 4), `--rnd-scale` 0–2 (default 0.1), `--goal-reward` 1–20 (default 10), and `--step-penalty` -10–0 (default -1).
+The fully informed breadth-first planner achieved 100% on 100 held-out pairs across five connected layouts. This is a reference planner, not a learned result. DQN/HER/RND still have a layout-transfer gap; see [the results summary](docs/results_summary.md).
 
-See [docs/experimental_design.md](docs/experimental_design.md) for the proposal mapping and experiment defaults. Results are generated locally under `results/` and are not committed.
-
-Repository hosted at https://github.com/YogeshwariPophale/reinforcementLearningProject.
+Results are generated locally; the committed planner benchmark is at [results/planner_benchmark.json](results/planner_benchmark.json).
