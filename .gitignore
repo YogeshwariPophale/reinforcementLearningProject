@@ -3,5 +3,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 results/**
+!results/.gitkeep
 *.pt
 *.pth
+.idea/
+.vscode/
