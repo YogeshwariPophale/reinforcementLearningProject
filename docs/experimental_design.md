@@ -1,29 +1,17 @@
-# Experimental design and open decisions
+# Experimental design
 
-## Proposal commitments
+## Proposal scope
 
-Compare standard DQN, DQN + HER, and DQN + RND in a fixed-obstacle, goal-conditioned maze with sparse success reward. Use multiple random seeds and held-out start/goal configurations. Report success rate, interactions needed to reach a chosen success threshold, average successful path length, and learning curves. HER and RND are separate extensions of the baseline.
+Compare standard DQN, DQN + HER, and DQN + RND in one fixed-obstacle, goal-conditioned maze. Train with multiple random seeds and evaluate on held-out start/goal configurations on the same maze. Report success rate, environment interactions to a chosen threshold, average successful path length, and learning curves.
 
-## Initial implementation defaults
+## Primary implementation
 
-The proposal-aligned primary experiment uses one fixed 9 × 9 obstacle map, four cardinal moves, a 100-step cap, reward +10 at the goal and -1 per other step, and termination on success or timeout. The observation contains normalized agent and desired-goal coordinates. The primary test set uses held-out start/goal configurations on this same map. Alternate-map evaluation is an optional exploratory extension, not part of the proposal's primary claim.
+The environment is a deterministic 9 x 9 grid with fixed obstacles, four cardinal actions, and a 100-step limit. Observation contains normalized agent and goal coordinates. Reward is +10 at the goal and -1 on other steps. Episodes end at goal or step limit. DQN is the baseline; HER and RND are separate extensions. Defaults: 3,000 episodes, 30 evaluation pairs, three seeds, HER k=4, RND scale=0.1, success threshold 80%.
 
-The primary run defaults are in `configs/default.json`. The earlier longer runs compare three seeds under a 3,000-episode budget. Their results should remain labeled as project experiments rather than a statistically definitive claim.
+## Scope boundary
 
-## Decisions to settle before final runs
+Changing layouts, wall-map observations, layout curricula, and a fully informed BFS planner were exploratory additions. They changed the observation or task and are not part of the proposal's primary comparison. Keep any such results clearly separate or omit them from the primary report.
 
-1. **Maze and held-out split:** evaluate unseen start/goal pairs on the fixed map plus five reproducibly generated connected layouts with four extra interior walls and 20 pairs per layout.
-2. **Sparse reward convention:** +10 on goal, -1 per other step (current agreed default).
-3. **Training budget and seeds:** specify final environment-step or episode budget and number of seeds. Three seeds are only a development default; 5–10 seeds gives a more informative variability estimate.
-4. **Efficiency threshold:** 80% success rate (configurable for sensitivity analysis); report not reached if a run fails to meet it.
-5. **HER settings:** future strategy with k=4 virtual goals per transition by default; configurable 0–16 for comparisons.
-6. **RND reward scaling:** bonus scale 0.1 by default; configurable 0–2 for comparisons. Prediction error is normalized by its running variance.
+## Limitations
 
-## Metrics
-
-- Success rate on the fixed evaluation set at each checkpoint and at final evaluation.
-- Environment interactions to first reach the agreed success-rate threshold; mark as not reached if censored by the budget.
-- Mean episode length among successful evaluation episodes; also report success rate so path length is not interpreted in isolation.
-- Mean and dispersion across seeds, with per-seed learning curves.
-
-Do not tune on held-out evaluation pairs or layouts. Keep a separate validation set if hyperparameters are tuned.
+Only three seeds and one maze were used. The interaction-to-threshold statistic is computed on a fixed evaluation batch, not as an exact training timestep crossing. Do not make broad generalization claims from these runs.
