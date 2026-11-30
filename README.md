@@ -11,7 +11,8 @@ python -m maze_rl train --agent dqn --seeds 0 1 2
 python -m maze_rl train --agent her --seeds 0 1 2
 python -m maze_rl train --agent rnd --seeds 0 1 2
 python -m maze_rl analyze --results-dir results
-python -m maze_rl planner --layouts 5 --episodes-per-layout 20
+python run_planner_benchmark.py
+python run_planner_benchmark.py
 ```
 
 Reward is -1 per non-goal step and +10 at the goal. HER defaults to k=4 and RND bonus scale to 0.1. The CLI supports parameter ranges; see --help.
