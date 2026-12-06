@@ -19,14 +19,20 @@ def load_config(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def evaluation_pairs(env, episodes, seed):
+    """The fixed list of (start, goal) pairs used for evaluation."""
+    pairs = []
+    for ep in range(episodes):
+        env.reset(seed=seed + ep)
+        pairs.append((tuple(env.position.tolist()), tuple(env.goal.tolist())))
+    return pairs
+
+
 def evaluate(agent, env, episodes, seed):
     successes, successful_lengths = [], []
     # Fixed evaluation seed yields the same start/goal sequence per method.
     # Materialize the evaluation pairs once, so every method sees the same set.
-    pairs = []
-    for ep in range(episodes):
-        _, info = env.reset(seed=seed + ep)
-        pairs.append((tuple(env.position.tolist()), tuple(env.goal.tolist())))
+    pairs = evaluation_pairs(env, episodes, seed)
     for start, goal in pairs:
         obs, _ = env.reset(start=start, goal=goal)
         done = False
@@ -149,6 +155,11 @@ def train(agent_name, seed, config, output_root):
                        goal_reward=cfg["goal_reward"], step_penalty=cfg["step_penalty"])
     metrics_path = run_dir / "metrics.jsonl"
     env_steps = 0
+    # Optional: keep the evaluation start/goal pairs out of training so the
+    # evaluation set is genuinely held out (default off to match saved runs).
+    excluded_pairs = set()
+    if cfg.get("exclude_eval_pairs_from_training"):
+        excluded_pairs = set(evaluation_pairs(eval_env, cfg["eval_episodes"], 70_000))
     with metrics_path.open("w", encoding="utf-8") as metrics:
         for episode_idx in range(cfg["train_episodes"]):
             curriculum = max(1, cfg.get("training_wall_curriculum_episodes", 1))
@@ -156,6 +167,9 @@ def train(agent_name, seed, config, output_root):
             extra_walls = int(round(cfg.get("training_extra_walls", 0) * wall_fraction))
             obs, info = env.reset(seed=seed * 100_000 + episode_idx,
                                   extra_wall_count=extra_walls)
+            while excluded_pairs and (tuple(env.position.tolist()),
+                                      tuple(env.goal.tolist())) in excluded_pairs:
+                obs, info = env.reset(extra_wall_count=extra_walls)
             episode = []
             done = False
             losses = []

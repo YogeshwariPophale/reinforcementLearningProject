@@ -1,0 +1,22 @@
+{
+  "her": {
+    "seed_count": 1,
+    "final_success_rates": [
+      0.7333333333333333
+    ],
+    "interactions_to_threshold": [
+      null
+    ],
+    "mean_final_success_rate": 0.7333333333333333
+  },
+  "rnd": {
+    "seed_count": 1,
+    "final_success_rates": [
+      0.13333333333333333
+    ],
+    "interactions_to_threshold": [
+      null
+    ],
+    "mean_final_success_rate": 0.13333333333333333
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "her": {
+    "seed_count": 3,
+    "final_success_rates": [
+      0.36666666666666664,
+      0.26666666666666666,
+      0.2
+    ],
+    "interactions_to_threshold": [
+      null,
+      null,
+      null
+    ],
+    "mean_final_success_rate": 0.27777777777777773
+  }
+}

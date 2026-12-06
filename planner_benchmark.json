@@ -1,0 +1,30 @@
+{
+  "success_rate": 1.0,
+  "per_layout": [
+    {
+      "layout": 0,
+      "success_rate": 1.0,
+      "mean_success_steps": 8.1
+    },
+    {
+      "layout": 1,
+      "success_rate": 1.0,
+      "mean_success_steps": 6.35
+    },
+    {
+      "layout": 2,
+      "success_rate": 1.0,
+      "mean_success_steps": 7.75
+    },
+    {
+      "layout": 3,
+      "success_rate": 1.0,
+      "mean_success_steps": 7.7
+    },
+    {
+      "layout": 4,
+      "success_rate": 1.0,
+      "mean_success_steps": 5.9
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"episode": 1, "env_steps": 12, "success": false, "episode_steps": 12, "extrinsic_return": -12.0, "loss": null, "eval_success_rate": 0.0, "eval_mean_success_steps": null, "interactions_to_threshold": null}
+{"episode": 2, "env_steps": 24, "success": false, "episode_steps": 12, "extrinsic_return": -12.0, "loss": 2.625836096704006, "eval_success_rate": 0.0, "eval_mean_success_steps": null, "interactions_to_threshold": null}
+{"episode": 3, "env_steps": 36, "success": false, "episode_steps": 12, "extrinsic_return": -12.0, "loss": 2.1954499954978623, "eval_success_rate": 0.0, "eval_mean_success_steps": null, "interactions_to_threshold": null}
