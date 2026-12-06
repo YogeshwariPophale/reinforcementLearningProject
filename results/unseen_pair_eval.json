@@ -1,0 +1,212 @@
+{
+  "dqn": {
+    "runs": [
+      {
+        "seed": 0,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2135,
+        "pairs_unseen": 2155,
+        "success_rate": 0.6858468677494199,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 789,
+            "success_rate": 0.7249683143219265
+          },
+          "medium (6-10)": {
+            "pairs": 996,
+            "success_rate": 0.677710843373494
+          },
+          "long (11+)": {
+            "pairs": 370,
+            "success_rate": 0.6243243243243243
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2144,
+        "pairs_unseen": 2146,
+        "success_rate": 0.6374650512581547,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 805,
+            "success_rate": 0.7503105590062111
+          },
+          "medium (6-10)": {
+            "pairs": 998,
+            "success_rate": 0.5871743486973948
+          },
+          "long (11+)": {
+            "pairs": 343,
+            "success_rate": 0.5189504373177842
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2175,
+        "pairs_unseen": 2115,
+        "success_rate": 0.4973995271867612,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 776,
+            "success_rate": 0.6108247422680413
+          },
+          "medium (6-10)": {
+            "pairs": 969,
+            "success_rate": 0.4282765737874097
+          },
+          "long (11+)": {
+            "pairs": 370,
+            "success_rate": 0.44054054054054054
+          }
+        }
+      }
+    ],
+    "mean_success_rate": 0.606903815398112,
+    "sample_sd": 0.0978702809552243,
+    "seeds_meeting_threshold": 0
+  },
+  "her": {
+    "runs": [
+      {
+        "seed": 0,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2135,
+        "pairs_unseen": 2155,
+        "success_rate": 0.8064965197215778,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 789,
+            "success_rate": 0.8694550063371356
+          },
+          "medium (6-10)": {
+            "pairs": 996,
+            "success_rate": 0.7751004016064257
+          },
+          "long (11+)": {
+            "pairs": 370,
+            "success_rate": 0.7567567567567568
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2144,
+        "pairs_unseen": 2146,
+        "success_rate": 0.8122087604846225,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 805,
+            "success_rate": 0.8571428571428571
+          },
+          "medium (6-10)": {
+            "pairs": 998,
+            "success_rate": 0.7645290581162325
+          },
+          "long (11+)": {
+            "pairs": 343,
+            "success_rate": 0.8454810495626822
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2175,
+        "pairs_unseen": 2115,
+        "success_rate": 0.7990543735224587,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 776,
+            "success_rate": 0.8775773195876289
+          },
+          "medium (6-10)": {
+            "pairs": 969,
+            "success_rate": 0.7616099071207431
+          },
+          "long (11+)": {
+            "pairs": 370,
+            "success_rate": 0.7324324324324324
+          }
+        }
+      }
+    ],
+    "mean_success_rate": 0.8059198845762197,
+    "sample_sd": 0.0065961242525996505,
+    "seeds_meeting_threshold": 2
+  },
+  "rnd": {
+    "runs": [
+      {
+        "seed": 0,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2135,
+        "pairs_unseen": 2155,
+        "success_rate": 0.7392111368909513,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 789,
+            "success_rate": 0.7832699619771863
+          },
+          "medium (6-10)": {
+            "pairs": 996,
+            "success_rate": 0.7218875502008032
+          },
+          "long (11+)": {
+            "pairs": 370,
+            "success_rate": 0.6918918918918919
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2144,
+        "pairs_unseen": 2146,
+        "success_rate": 0.39282385834109973,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 805,
+            "success_rate": 0.546583850931677
+          },
+          "medium (6-10)": {
+            "pairs": 998,
+            "success_rate": 0.3256513026052104
+          },
+          "long (11+)": {
+            "pairs": 343,
+            "success_rate": 0.22740524781341107
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "pairs_total": 4290,
+        "pairs_seen_in_training": 2175,
+        "pairs_unseen": 2115,
+        "success_rate": 0.30260047281323876,
+        "by_distance": {
+          "short (1-5)": {
+            "pairs": 776,
+            "success_rate": 0.41881443298969073
+          },
+          "medium (6-10)": {
+            "pairs": 969,
+            "success_rate": 0.23735810113519093
+          },
+          "long (11+)": {
+            "pairs": 370,
+            "success_rate": 0.22972972972972974
+          }
+        }
+      }
+    ],
+    "mean_success_rate": 0.47821182268176327,
+    "sample_sd": 0.2304897966012316,
+    "seeds_meeting_threshold": 0
+  }
+}

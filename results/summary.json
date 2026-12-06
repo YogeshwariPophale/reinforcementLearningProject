@@ -1,0 +1,53 @@
+{
+  "dqn": {
+    "seed_count": 3,
+    "final_success_rates": [
+      0.8,
+      0.7333333333333333,
+      0.5333333333333333
+    ],
+    "mean_final_success_rate": 0.6888888888888888,
+    "sample_sd_final_success_rate": 0.13877773329774218,
+    "env_steps_to_threshold": [
+      99251,
+      null,
+      null
+    ],
+    "seeds_reaching_threshold": 1,
+    "mean_env_steps_to_threshold_reaching_seeds": 99251.0
+  },
+  "her": {
+    "seed_count": 3,
+    "final_success_rates": [
+      0.8666666666666667,
+      0.9,
+      0.8666666666666667
+    ],
+    "mean_final_success_rate": 0.8777777777777778,
+    "sample_sd_final_success_rate": 0.01924500897298752,
+    "env_steps_to_threshold": [
+      43210,
+      50413,
+      39468
+    ],
+    "seeds_reaching_threshold": 3,
+    "mean_env_steps_to_threshold_reaching_seeds": 44363.666666666664
+  },
+  "rnd": {
+    "seed_count": 3,
+    "final_success_rates": [
+      0.8666666666666667,
+      0.3333333333333333,
+      0.36666666666666664
+    ],
+    "mean_final_success_rate": 0.5222222222222223,
+    "sample_sd_final_success_rate": 0.2987628813277501,
+    "env_steps_to_threshold": [
+      89390,
+      null,
+      null
+    ],
+    "seeds_reaching_threshold": 1,
+    "mean_env_steps_to_threshold_reaching_seeds": 89390.0
+  }
+}
